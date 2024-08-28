@@ -9,41 +9,29 @@ async function test1(tm: number) {
 
 function AsyncComp1() {
   use(sleep(2000));
-  const posts = [{ id: 1, title: 'Hello World' }];
-
-  return (
-    <ul>
-      {posts.map((post: any) => (
-        <li key={post.id}>{post.title}</li>
-      ))}
-    </ul>
-  );
+  useEffect(() => {
+    console.log(`comp1 mounted at ${Date.now() - window.startTime}`);
+  }, []);
+  return 'comp1 pending for 2s';
 }
 function AsyncComp2() {
   use(sleep(3000));
-  const posts = [{ id: 1, title: 'Hello World' }];
   useEffect(() => {
-    console.log('effect2');
+    console.log(`Comp2 mounted at ${Date.now() - window.startTime}`);
   }, []);
-  return (
-    <ul>
-      {posts.map((post: any) => (
-        <li key={post.id}>{post.title}</li>
-      ))}
-    </ul>
-  );
+  return 'comp2 pending for 3s';
 }
 function AsyncComp3() {
   use(test1(3000));
   useEffect(() => {
-    console.log('effect3');
+    console.log(`Comp3 mounted at ${Date.now() - window.startTime}`);
   }, []);
-  return <div onClick={() => console.log('comp3')}>comp3</div>;
+  return <div onClick={() => console.log('comp3')}>comp3 pending for 3s</div>;
 }
 
 export default function Home() {
   useEffect(() => {
-    console.log('hello world');
+    console.log(`Home mounted at ${Date.now() - window.startTime}`);
   }, []);
   return (
     <>
