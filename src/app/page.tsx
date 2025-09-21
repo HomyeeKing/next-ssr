@@ -33,6 +33,7 @@ export default function Home() {
   useEffect(() => {
     console.log(`Home mounted at ${Date.now() - window.startTime}`);
   }, []);
+  const unusedValue = 'eslint-error-trigger';
   return (
     <>
       <Suspense fallback={'loading1...'}>
